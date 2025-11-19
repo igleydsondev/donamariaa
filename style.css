@@ -1,0 +1,201 @@
+/* Importar uma fonte limpa e uma com personalidade */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+    /* Cores Amazônicas */
+    --color-forest: #2E8B57; /* Verde Floresta */
+    --color-river: #0077B6; /* Azul Rio */
+    --color-earth: #A0522D; /* Marrom Terra/Madeira */
+    --color-light: #F8F8F8; /* Branco Suave */
+    --color-accent: #E9967A; /* Salmão/Toque Marajoara */
+
+    --font-primary: 'Montserrat', sans-serif;
+    --font-romantic: 'Playfair Display', serif;
+}
+
+/* ------------------ Base & Tipografia ------------------ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    background-color: var(--color-light);
+    color: #333;
+    transition: background-color 0.3s ease;
+}
+
+.title {
+    font-family: var(--font-romantic);
+    font-size: 2.5rem;
+    color: var(--color-light);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+}
+
+.section-title {
+    font-family: var(--font-romantic);
+    font-size: 2rem;
+    color: var(--color-earth);
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid var(--color-accent);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* ------------------ Seção de Destaque (Hero) ------------------ */
+
+.hero-section {
+    background: linear-gradient(135deg, var(--color-forest) 0%, var(--color-river) 100%);
+    color: var(--color-light);
+    padding: 4rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------ Layout Principal ------------------ */
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão mobile */
+    gap: 3rem;
+}
+
+/* ------------------ Cartões de Fotos ------------------ */
+
+.photo-section, .surprise-section {
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.photo-card {
+    position: relative;
+    max-width: 450px;
+    margin: 0 auto 1.5rem;
+    /* 💥 NOVO: Define uma altura fixa para a área da foto surpresa/visível */
+    height: 450px; 
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 5px solid var(--color-earth); /* Borda estilo moldura de madeira */
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%; /* Ajustado para 100% */
+    object-fit: cover; /* Mantém a imagem visível preenchendo o card */
+    display: block;
+    transition: transform 0.3s ease-in-out;
+}
+
+.photo-card:hover img {
+    transform: scale(1.02);
+}
+
+.photo-caption {
+    font-family: var(--font-romantic);
+    font-style: italic;
+    margin-top: 1rem;
+    color: #666;
+}
+
+/* ------------------ Seção Surpresa ------------------ */
+
+.surprise-section {
+    text-align: center;
+}
+
+.mystery-cover {
+    filter: blur(5px) grayscale(80%); /* Efeito de mistério na imagem de capa */
+}
+
+.surprise-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 💥 CORREÇÃO: 'contain' mostra a foto inteira, 'cover' cortava. */
+    object-fit: contain; 
+    background-color: var(--color-light); /* Preenche o espaço vazio ao redor. */
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.surprise-photo.revealed {
+    opacity: 1;
+}
+
+.hidden {
+    display: none; /* Esconder a foto surpresa no HTML/CSS */
+}
+
+/* ------------------ Botão ------------------ */
+
+.reveal-btn {
+    background-color: var(--color-accent);
+    color: var(--color-light);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+}
+
+.reveal-btn:hover {
+    background-color: #d17f65; /* Tom mais escuro */
+    transform: translateY(-2px);
+}
+
+.reveal-btn:active {
+    transform: translateY(0);
+}
+
+/* Estilo para quando a surpresa é revelada */
+.surprise-section.revealed .reveal-btn {
+    background-color: var(--color-forest);
+    pointer-events: none; /* Desabilita o botão após revelar */
+    cursor: default;
+    opacity: 0.7;
+}
+
+/* ------------------ Rodapé ------------------ */
+
+.footer {
+    background-color: var(--color-earth);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ------------------ Responsividade (Desktop/Tablet) ------------------ */
+
+@media (min-width: 768px) {
+    .title {
+        font-size: 3.5rem;
+    }
+
+    .content-wrapper {
+        grid-template-columns: 1fr 1fr; /* Duas colunas em telas maiores */
+        gap: 4rem;
+    }
+}
